@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitta Odonto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" href="IMG/Design-sem-nome.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Fraunces:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white:      #FFFFFF;
+      --cream:      #F7F4EF;
+      --cream-2:    #EDE9E1;
+      --blue:       #2C6EA6;
+      --blue-dark:  #1E4F7A;
+      --blue-light: #4A8EC2;
+      --blue-tint:  #EBF3FA;
+      --text:       #1A1A2E;
+      --text-sub:   #4A4A6A;
+      --text-muted: #8A8AA0;
+      --green-wa:   #25D366;
+      --border:     #D9D3C8;
+      --shadow:     0 4px 24px rgba(44,110,166,.10);
+      --shadow-lg:  0 12px 48px rgba(44,110,166,.15);
+      --radius:     10px;
+      --radius-lg:  18px;
+      --radius-xl:  28px;
+      --trans:      .25s cubic-bezier(.4,0,.2,1);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --max-w:      1200px;
+      --header-h:   72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      background: rgba(247,244,239,.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--trans);
+    }
+    #header.scrolled { box-shadow: 0 2px 20px rgba(44,110,166,.08); }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .logo-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--blue-dark);
+      letter-spacing: -.01em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .horario-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-tint);
+      border: 1px solid rgba(44,110,166,.15);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: .73rem;
+      color: var(--blue-dark);
+    }
+    .horario-dot {
+      width: 7px; height: 7px;
+      background: var(--green-wa);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: .4; }
+    }
+
+    .lang-wrap { position: relative; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .78rem;
+      color: var(--text-sub);
+      background: var(--white);
+      transition: var(--trans);
+    }
+    .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      min-width: 160px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none;
+      transform: translateY(-6px) scale(.97);
+      transition: var(--trans);
+      z-index: 999;
+      overflow: hidden;
+    }
+    .lang-dropdown.open { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+    .lang-dropdown li {
+      padding: 10px 16px;
+      font-size: .82rem;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text-sub);
+      transition: background var(--trans), color var(--trans);
+    }
+    .lang-dropdown li:hover { background: var(--blue-tint); color: var(--blue); }
+
+    .portfolio-badge {
+      font-size: .65rem;
+      color: var(--text-muted);
+      opacity: .7;
+      letter-spacing: .02em;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin-top: var(--header-h);
+      min-height: calc(100vh - var(--header-h));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding: 60px 28px 80px;
+      gap: 60px;
+    }
+
+    .hero-text { max-width: 520px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-tint);
+      border: 1px solid rgba(44,110,166,.2);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--blue);
+      margin-bottom: 24px;
+      letter-spacing: .04em;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 20px;
+      letter-spacing: -.02em;
+    }
+    .hero-title em { font-style: italic; color: var(--blue); }
+    .hero-sub {
+      font-size: .95rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-wa);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: var(--radius-xl);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: transform var(--trans), box-shadow var(--trans), background var(--trans);
+      box-shadow: 0 4px 18px rgba(37,211,102,.25);
+    }
+    .btn-wa:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,.35);
+    }
+    .btn-wa svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+    /* Hero single image */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-img-wrap {
+      width: 88%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      aspect-ratio: 4/3;
+    }
+    .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+    .hero-img-wrap .slide-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--blue-tint), var(--cream-2));
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+      color: var(--blue);
+      min-height: 260px;
+    }
+    .hero-img-wrap .slide-placeholder svg { width: 48px; height: 48px; opacity: .4; }
+    .hero-img-caption {
+      font-size: .62rem;
+      color: var(--text-muted);
+      opacity: .7;
+      letter-spacing: .03em;
+      text-align: center;
+    }
+
+    /* Section Nav */
+    .section-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: var(--header-h);
+      z-index: 800;
+    }
+    .section-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .section-nav-inner::-webkit-scrollbar { display: none; }
+    .snav-link {
+      padding: 14px 22px;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color var(--trans), border-color var(--trans);
+    }
+    .snav-link:hover, .snav-link.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* ===== SECTIONS COMMON ===== */
+    .section {
+      padding: 90px 28px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .section-title em { font-style: italic; color: var(--blue); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== SOBRE NÓS ===== */
+    #sobre { background: var(--white); }
+    #sobre .section { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+    .sobre-text p {
+      font-size: .93rem;
+      color: var(--text-sub);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .stat-card {
+      background: var(--blue-tint);
+      border: 1px solid rgba(44,110,166,.12);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: .75rem; color: var(--text-muted); }
+
+    /* 3D Coverflow Carousel */
+    .coverflow-scene {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .coverflow-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .cf-card {
+      position: absolute;
+      width: 220px;
+      height: 280px;
+      top: 50%;
+      left: 50%;
+      margin-top: -140px;
+      margin-left: -110px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .5s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 8px 32px rgba(44,110,166,.18);
+      background: linear-gradient(135deg, var(--blue-tint), var(--cream-2));
+      user-select: none;
+    }
+    .cf-card .slide-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+    }
+    .cf-card .slide-placeholder svg { width: 40px; height: 40px; opacity: .4; }
+    .cf-card .slide-placeholder p { font-size: .72rem; color: var(--text-muted); }
+    .cf-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    .coverflow-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      z-index: 10;
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: none;
+      box-shadow: 0 2px 12px rgba(0,0,0,.14);
+      transition: background var(--trans);
+      color: var(--blue-dark);
+    }
+    .coverflow-btn:hover { background: #fff; }
+    .coverflow-btn.prev { left: 0; }
+    .coverflow-btn.next { right: 0; }
+    .coverflow-btn svg { width: 16px; height: 16px; }
+
+    .cf-dots {
+      display: flex; justify-content: center; gap: 7px;
+      margin-top: 16px;
+    }
+    .cf-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+      border: none; cursor: pointer;
+      transition: background var(--trans), transform var(--trans);
+    }
+    .cf-dot.active { background: var(--blue); transform: scale(1.3); }
+
+    /* ===== PROFISSIONAIS ===== */
+    #profissionais { background: var(--cream); }
+
+    .prof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .prof-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform var(--trans), box-shadow var(--trans);
+      cursor: default;
+    }
+    .prof-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .prof-photo {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--blue-tint), var(--cream-2));
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .prof-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .prof-photo-placeholder {
+      width: 64px; height: 64px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .prof-photo-placeholder svg { width: 32px; height: 32px; fill: #fff; }
+
+    .prof-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(30,79,122,.88);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity var(--trans);
+      padding: 20px;
+      text-align: center;
+    }
+    .prof-card:hover .prof-overlay { opacity: 1; }
+    .prof-overlay p {
+      color: rgba(255,255,255,.85);
+      font-size: .76rem;
+      line-height: 1.6;
+    }
+    .prof-overlay .btn-consultar {
+      margin-top: 8px;
+      padding: 8px 20px;
+      background: var(--white);
+      color: var(--blue-dark);
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      transition: background var(--trans);
+    }
+    .prof-overlay .btn-consultar:hover { background: var(--cream); }
+
+    .prof-info { padding: 16px; }
+    .prof-name {
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .prof-role { font-size: .76rem; color: var(--text-muted); }
+
+    /* ===== SERVIÇOS ===== */
+    #servicos { background: var(--white); }
+
+    .servico-list { display: flex; flex-direction: column; gap: 16px; }
+    .servico-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 24px;
+      align-items: center;
+      transition: border-color var(--trans), box-shadow var(--trans), transform var(--trans);
+    }
+    .servico-item:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+      transform: translateX(4px);
+    }
+    .servico-img-wrap {
+      width: 80px; height: 80px;
+      border-radius: var(--radius-lg);
+      background: var(--blue-tint);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform var(--trans);
+    }
+    .servico-item:hover .servico-img-wrap { transform: scale(1.08); }
+    .servico-img-wrap svg { width: 36px; height: 36px; fill: var(--blue); opacity: .7; }
+    .servico-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .servico-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .servico-desc { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+    .btn-horarios {
+      padding: 10px 22px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      font-size: .78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background var(--trans), transform var(--trans);
+      flex-shrink: 0;
+    }
+    .btn-horarios:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+    /* ===== PERGUNTAS FREQUENTES ===== */
+    #faq { background: var(--cream); }
+    #faq .section { max-width: 800px; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 0; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--trans), border-color var(--trans);
+    }
+    .faq-item:hover { border-color: var(--blue-light); box-shadow: var(--shadow); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: color var(--trans);
+    }
+    .faq-item.open .faq-q { color: var(--blue); }
+    .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--blue-tint);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--trans), transform var(--trans);
+      color: var(--blue);
+    }
+    .faq-item.open .faq-icon { background: var(--blue); color: #fff; transform: rotate(45deg); }
+    .faq-icon svg { width: 14px; height: 14px; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .3s;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+    .faq-a p {
+      font-size: .87rem;
+      color: var(--text-sub);
+      line-height: 1.75;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,26,46,.6);
+      z-index: 1000;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--trans);
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal-box {
+      position: fixed;
+      inset: 0;
+      z-index: 1001;
+      background: var(--white);
+      transform: translateY(100%);
+      transition: transform .38s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box.open { transform: translateY(0); }
+
+    .modal-header {
+      position: sticky; top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 2;
+    }
+    .modal-header-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--text);
+    }
+    .modal-close {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-sub); font-size: 1.1rem;
+      transition: var(--trans);
+      background: none; cursor: pointer;
+    }
+    .modal-close:hover { background: var(--cream); color: var(--blue); }
+
+    .modal-body {
+      flex: 1;
+      padding: 32px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .modal-service-name {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .modal-service-desc {
+      font-size: .88rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* Schedule layout: columns by day */
+    .sched-days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .sched-day-col {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .sched-day-header {
+      background: var(--blue);
+      color: #fff;
+      padding: 10px 12px;
+      font-size: .75rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: .03em;
+    }
+    .sched-day-body { padding: 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+
+    .sched-prof-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sched-prof-label {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px;
+      background: var(--blue-tint);
+      border-bottom: 1px solid rgba(44,110,166,.12);
+    }
+    .sched-mini-avatar {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .sched-mini-avatar svg { width: 14px; height: 14px; fill: #fff; }
+    .sched-mini-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .sched-prof-name-sm { font-size: .68rem; font-weight: 600; color: var(--blue-dark); line-height: 1.2; }
+    .sched-prof-role-sm { font-size: .6rem; color: var(--text-muted); }
+    .sched-slots { padding: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .time-slot {
+      padding: 5px 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: var(--trans);
+      background: none;
+      white-space: nowrap;
+    }
+    .time-slot:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
+    .time-slot.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .time-slot.taken {
+      opacity: .3;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .modal-footer {
+      position: sticky; bottom: 0;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .selection-info { font-size: .82rem; color: var(--text-muted); }
+    .selection-info strong { color: var(--text); }
+    .btn-agendar-wa {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: var(--green-wa);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: var(--radius-xl);
+      font-size: .85rem;
+      font-weight: 600;
+      opacity: .4;
+      pointer-events: none;
+      transition: var(--trans);
+      border: none; cursor: pointer;
+    }
+    .btn-agendar-wa.ready {
+      opacity: 1;
+      pointer-events: all;
+      box-shadow: 0 4px 18px rgba(37,211,102,.25);
+    }
+    .btn-agendar-wa.ready:hover { background: #1ebe5d; transform: translateY(-1px); }
+    .btn-agendar-wa svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* ===== LOCALIZAÇÃO ===== */
+    #localizacao { background: var(--white); }
+    #localizacao .section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+    .loc-info { padding-top: 20px; }
+    .loc-address {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-top: 24px;
+    }
+    .loc-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: .88rem; color: var(--text-sub);
+    }
+    .loc-icon {
+      width: 36px; height: 36px;
+      background: var(--blue-tint);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .loc-icon svg { width: 18px; height: 18px; fill: var(--blue); }
+
+    .map-wrap {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .map-disclaimer {
+      font-size: .65rem;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      background: var(--cream-2);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border: none;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.7);
+      padding: 48px 28px 32px;
+    }
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-brand .logo-name { color: #fff; font-size: 1.2rem; }
+    .footer-brand .logo-icon { background: rgba(255,255,255,.15); }
+    .footer-slogan {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      margin-top: 10px;
+    }
+    .footer-dev { font-size: .82rem; line-height: 1.9; }
+    .footer-dev a {
+      color: var(--green-wa);
+      font-weight: 600;
+      transition: color var(--trans);
+    }
+    .footer-dev a:hover { color: #4cdd8a; }
+    .footer-copy {
+      font-size: .72rem;
+      color: rgba(255,255,255,.35);
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .prof-grid { grid-template-columns: repeat(2, 1fr); }
+      .sched-days-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 20px 52px; gap: 32px; }
+      .hero-text { max-width: 100%; }
+      #sobre .section { grid-template-columns: 1fr; gap: 40px; }
+      #localizacao .section { grid-template-columns: 1fr; gap: 40px; }
+      .servico-item { grid-template-columns: 60px 1fr; }
+      .btn-horarios { grid-column: 1 / -1; justify-self: start; }
+      .sched-days-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      :root { --header-h: 58px; }
+      html { font-size: 14px; }
+      .hero { padding: 24px 16px 40px; gap: 22px; min-height: auto; }
+      .hero-title { font-size: 1.65rem; }
+      .hero-sub { font-size: .82rem; margin-bottom: 22px; }
+      .hero-img-wrap { width: 100%; }
+      .hero-eyebrow { font-size: .68rem; padding: 4px 10px; }
+      .btn-wa { padding: 11px 20px; font-size: .8rem; }
+
+      .horario-pill { display: none; }
+      .portfolio-badge { display: none; }
+      .header-right .lang-wrap { display: none; }
+
+      .section { padding: 52px 16px; }
+      .section-title { font-size: 1.5rem; }
+
+      .prof-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .prof-info { padding: 8px 10px; }
+      .prof-name { font-size: .72rem; }
+      .prof-role { font-size: .62rem; }
+
+      .coverflow-scene { height: 220px; }
+      .cf-card { width: 150px; height: 190px; margin-top: -95px; margin-left: -75px; }
+
+      .modal-body { padding: 16px; }
+      .modal-header { padding: 14px 16px; }
+      .modal-footer { flex-direction: column; align-items: stretch; padding: 12px 16px; gap: 10px; }
+      .modal-footer .selection-info { font-size: .75rem; }
+      .btn-agendar-wa { justify-content: center; font-size: .8rem; padding: 11px 18px; }
+
+      .sched-days-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sched-day-header { font-size: .68rem; padding: 8px; }
+      .time-slot { font-size: .66rem; padding: 4px 7px; }
+
+      .servico-item { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .servico-img-wrap { display: none; }
+      .servico-name { font-size: .92rem; }
+
+      .footer-inner { flex-direction: column; }
+
+      .faq-q { font-size: .82rem; padding: 16px 18px; }
+      .faq-a { padding: 0 18px; }
+      .faq-item.open .faq-a { padding: 0 18px 16px; }
+
+      .section-nav-inner { justify-content: flex-start; padding: 0 12px; }
+      .snav-link { padding: 12px 14px; font-size: .72rem; }
+
+      #sobre .section, #profissionais .section, #servicos .section, #faq .section, #localizacao .section {
+        padding: 40px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo-wrap" id="logo-home">
+      <div class="logo-icon">
+    <img src="IMG/Design sem nome.png" alt="Logo">
+</div>
+      <span class="logo-name">Vitta Odonto</span>
+    </a>
+
+    <div class="header-right">
+      <div class="horario-pill">
+        <span class="horario-dot"></span>
+        <span data-i18n="horario_txt">Seg–Sex 08h–12h · 13h–18h &nbsp;|&nbsp; Sáb 08h–11h</span>
+      </div>
+      <span class="portfolio-badge" data-i18n="portfolio_badge">Site fictício para uso de portfólio profissional</span>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
+          <span id="lang-flag">🇧🇷</span>
+          <span id="lang-label">PT</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><path d="M1 3l4 4 4-4"/></svg>
+        </button>
+        <ul class="lang-dropdown" id="lang-dropdown">
+          <li data-lang="pt" data-flag="🇧🇷"><span>🇧🇷</span> Português</li>
+          <li data-lang="en" data-flag="🇺🇸"><span>🇺🇸</span> English</li>
+          <li data-lang="es" data-flag="🇪🇸"><span>🇪🇸</span> Español</li>
+          <li data-lang="fr" data-flag="🇫🇷"><span>🇫🇷</span> Français</li>
+          <li data-lang="it" data-flag="🇮🇹"><span>🇮🇹</span> Italiano</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section style="background:var(--cream);">
+  <div class="hero" style="margin-top:var(--header-h);">
+    <div class="hero-text reveal">
+      <span class="hero-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--blue)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        <span data-i18n="hero_eyebrow">Odontologia de Excelência</span>
+      </span>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Transformando vidas através de</span><br>
+        <em data-i18n="hero_title_2">sorrisos saudáveis e radiantes</em>
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">Aliamos tecnologia de ponta, profissionais especializados e atendimento humanizado para cuidar do que você tem de mais precioso. O seu bem-estar.</p>
+      <a id="btn-wa-hero" href="#" class="btn-wa" onclick="openWaHero(event)">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.406a.5.5 0 0 0 .537.593l5.701-1.494A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.697-.499-5.25-1.371l-.376-.213-3.905 1.023 1.04-3.806-.233-.389A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        <span data-i18n="btn_wa_hero">Fale Conosco pelo WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="hero-visual reveal" style="transition-delay:.15s">
+      <div class="hero-img-wrap">
+          <img src="IMG/clinica.png" alt="Foto da clínica">
+          <p>Foto da clínica</p>
+      </div>
+      <p class="hero-img-caption" data-i18n="hero_img_caption">Imagem meramente ilustrativa</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION NAV -->
+<nav class="section-nav">
+  <div class="section-nav-inner">
+    <a href="#sobre"         class="snav-link" data-i18n="nav_sobre">Sobre Nós</a>
+    <a href="#profissionais" class="snav-link" data-i18n="nav_prof">Profissionais</a>
+    <a href="#servicos"      class="snav-link" data-i18n="nav_serv">Serviços</a>
+    <a href="#faq"           class="snav-link" data-i18n="nav_faq">Perguntas Frequentes</a>
+    <a href="#localizacao"   class="snav-link" data-i18n="nav_loc">Localização</a>
+  </div>
+</nav>
+
+<!-- ===== SOBRE NÓS ===== -->
+<div id="sobre" style="background:var(--white);">
+  <div class="section">
+    <div class="sobre-text reveal">
+      <p class="section-label" data-i18n="label_sobre">Sobre Nós</p>
+      <h2 class="section-title"><span data-i18n="sobre_title">Bem-vindo à</span> <em>Vitta Odonto</em></h2>
+      <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:24px;font-style:italic;" data-i18n="sobre_sub">onde sua saúde bucal é tratada com arte, ciência e muito carinho.</p>
+      <div class="sobre-body">
+        <p data-i18n="sobre_p1">Fundada com o propósito de transformar a experiência odontológica, nossa clínica nasceu da união de profissionais apaixonados por odontologia e focados em proporcionar conforto absoluto aos clientes.</p>
+        <p data-i18n="sobre_p2">Acreditamos que um sorriso saudável é a porta de entrada para a autoconfiança e qualidade de vida.</p>
+        <p data-i18n="sobre_p3">Nossa missão é proporcionar atendimento humanizado e de excelência, utilizando tecnologia de ponta para diagnosticar e tratar, desenvolvendo a alegria de sorrir com segurança e conforto.</p>
+      </div>
+      <div class="sobre-stats">
+        <div class="stat-card">
+          <div class="stat-num">+2.400</div>
+          <div class="stat-label" data-i18n="stat1">Pacientes atendidos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">98%</div>
+          <div class="stat-label" data-i18n="stat2">Satisfação dos pacientes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">8</div>
+          <div class="stat-label" data-i18n="stat3">Especialistas dedicados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">+10</div>
+          <div class="stat-label" data-i18n="stat4">Anos de experiência</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Coverflow Carousel -->
+    <div class="reveal" style="transition-delay:.15s">
+      <div class="coverflow-scene" id="cf-scene">
+        <div class="coverflow-track" id="cf-track">
+          <div class="cf-card" data-index="0">
+           <img src="IMG/fotos (1).jpg" alt="Foto 1" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <p>Foto 1</p>
+          </div>
+          <div class="cf-card" data-index="1">
+           <img src="IMG/fotos (2).jpg" alt="Foto 2" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <p>Foto 2</p>
+          </div>
+          <div class="cf-card" data-index="2">
+           <img src="IMG/fotos (3).jpg" alt="Foto 3" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <p>Foto 3</p>
+          </div>
+          <div class="cf-card" data-index="3">
+           <img src="IMG/fotos (4).jpg" alt="Foto 4" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <p>Foto 4</p>
+          </div>
+        </div>
+        <button class="coverflow-btn prev" id="cf-prev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="coverflow-btn next" id="cf-next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="cf-dots" id="cf-dots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFISSIONAIS ===== -->
+<div id="profissionais" style="background:var(--cream);">
+  <div class="section">
+    <div class="section-head reveal" style="text-align:center;margin-bottom:52px;">
+      <p class="section-label" data-i18n="label_prof">Nossa Equipe</p>
+      <h2 class="section-title" data-i18n="prof_title">Profissionais <em>especializados</em></h2>
+    </div>
+    <div class="prof-grid" id="prof-grid"></div>
+  </div>
+</div>
+
+<!-- ===== SERVIÇOS ===== -->
+<div id="servicos" style="background:var(--white);">
+  <div class="section">
+    <div class="section-head reveal" style="margin-bottom:48px;">
+      <p class="section-label" data-i18n="label_serv">O que oferecemos</p>
+      <h2 class="section-title" data-i18n="serv_title">Nossos <em>Serviços</em></h2>
+    </div>
+    <div class="servico-list" id="servico-list"></div>
+  </div>
+</div>
+
+<!-- ===== PERGUNTAS FREQUENTES ===== -->
+<div id="faq" style="background:var(--cream);">
+  <div class="section">
+    <div class="section-head reveal" style="text-align:center;margin-bottom:48px;">
+      <p class="section-label" data-i18n="label_faq">Dúvidas</p>
+      <h2 class="section-title" data-i18n="faq_title">Perguntas <em>Frequentes</em></h2>
+    </div>
+    <div class="faq-list reveal" id="faq-list"></div>
+  </div>
+</div>
+
+<!-- ===== LOCALIZAÇÃO ===== -->
+<div id="localizacao" style="background:var(--white);">
+  <div class="section">
+    <div class="loc-info reveal">
+      <p class="section-label" data-i18n="label_loc">Onde estamos</p>
+      <h2 class="section-title" data-i18n="loc_title">Nossa <em>Localização</em></h2>
+      <div class="loc-address">
+        <div class="loc-row">
+          <div class="loc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div>
+            <strong data-i18n="loc_addr_label">Endereço</strong><br>
+            <span data-i18n="loc_addr">Praça Franklin Roosevelt, s/n — Consolação, São Paulo – SP</span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L11 13V7h1.5v5.25l4.5 2.67-1.26 2.08z"/></svg></div>
+          <div>
+            <strong data-i18n="loc_hours_label">Horário de Funcionamento</strong><br>
+            <span data-i18n="loc_hours">Seg–Sex: 08h–12h · 13h–18h &nbsp;|&nbsp; Sáb: 08h–11h</span>
+          </div>
+        </div>
+        <div class="loc-row">
+          <div class="loc-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.406a.5.5 0 0 0 .537.593l5.701-1.494A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.697-.499-5.25-1.371l-.376-.213-3.905 1.023 1.04-3.806-.233-.389A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></div>
+          <div>
+            <strong data-i18n="loc_phone_label">Telefone / WhatsApp</strong><br>
+            <a href="https://wa.me/556999384508" style="color:var(--blue);">(69) 9938-4508</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal" style="transition-delay:.15s">
+      <div class="map-disclaimer" data-i18n="map_disclaimer">Endereço estritamente ilustrativo para testes de API e demonstração de interface.</div>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0!2d-46.6468076!3d-23.5487445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce584c061c1e03%3A0x59e38971f36f9c69!2sPra%C3%A7a%20Franklin%20Roosevelt!5e0!3m2!1spt!2sbr!4v1700000000000"
+        width="100%" height="360" style="border:0;display:block;"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Localização Vitta Odonto">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+       <div class="logo-icon">
+    <img src="IMG/Design sem nome.png" alt="Logo">
+       </div>
+        <span class="logo-name">Vitta Odonto</span>
+      </div>
+      <p class="footer-slogan" data-i18n="footer_slogan">Foi um prazer conhecer você.</p>
+    </div>
+    <div class="footer-dev">
+      <p data-i18n="footer_dev_label">Site desenvolvido por <strong>Hillary</strong></p>
+      <p><a href="https://wa.me/5569993840508?text=Olá%2C%20vim%20pelo%20site!" data-i18n="footer_dev_contact">(69) 99384-0508 — Entre em contato</a></p>
+    </div>
+  </div>
+  <p class="footer-copy" data-i18n="footer_copy">© 2026 Vitta Odonto. Todos os direitos reservados. Site fictício para portfólio profissional.</p>
+</footer>
+
+<!-- ===== MODAL HORÁRIOS ===== -->
+<div class="modal-overlay" id="modal-overlay"></div>
+<div class="modal-box" id="modal-box">
+  <div class="modal-header">
+    <span class="modal-header-title" id="modal-header-title">Consultar Horários</span>
+    <button class="modal-close" id="modal-close">✕</button>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+  <div class="modal-footer">
+    <div class="selection-info" id="selection-info"><span data-i18n="sched_select_hint">Selecione um horário para agendar</span></div>
+    <button id="btn-agendar-wa" class="btn-agendar-wa">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.406a.5.5 0 0 0 .537.593l5.701-1.494A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.697-.499-5.25-1.371l-.376-.213-3.905 1.023 1.04-3.806-.233-.389A9.953 9.953 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      <span data-i18n="btn_agendar_wa">Agendar via WhatsApp</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ===== DADOS ===== */
+
+// ============================================================
+// PROFISSIONAIS
+// Para adicionar foto de um profissional, preencha o campo:
+//   foto: 'IMG/nome-do-arquivo.jpg'
+// Deixe foto: '' para mostrar o avatar padrão (silhueta azul).
+// A foto aparece no card E no mini-avatar do modal de horários.
+// Formato recomendado: quadrado (1:1), mín. 300×300px.
+// ============================================================
+const PROFISSIONAIS = [
+  {
+    id:1, nome:'Dr. Rafael Monteiro', crm:'CRO-SP 45.231', cargo:'Implantodontista',
+    foto: 'IMG/homem (1).jpg',   // ← FOTO: ex: 'IMG/rafael.jpg'
+    desc:'Especialista em implantes e reabilitação oral com mais de 12 anos de experiência.'
+  },
+  {
+    id:2, nome:'Dra. Camila Ferreira', crm:'CRO-SP 38.190', cargo:'Ortodontista',
+    foto: 'IMG/mulher (1).jpg',   // ← FOTO: ex: 'IMG/camila.jpg'
+    desc:'Mestre em Ortodontia pela USP. Especializada em alinhadores e aparelhos estéticos.'
+  },
+  {
+    id:3, nome:'Dr. Lucas Andrade', crm:'CRO-SP 52.874', cargo:'Endodontista',
+    foto: 'IMG/homem (2).jpg',   // ← FOTO: ex: 'IMG/lucas.jpg'
+    desc:'Referência em tratamentos de canal com técnicas modernas e mínima dor.'
+  },
+  {
+    id:4, nome:'Dra. Beatriz Souza', crm:'CRO-SP 41.005', cargo:'Odontopediatra',
+    foto: 'IMG/mulher (2).jpg',   // ← FOTO: ex: 'IMG/beatriz.jpg'
+    desc:'Especialista no atendimento infantil, tornando cada visita uma experiência tranquila.'
+  },
+  {
+    id:5, nome:'Dr. Henrique Lopes', crm:'CRO-SP 63.448', cargo:'Periodontista',
+    foto: 'IMG/homem (3).jpg',   // ← FOTO: ex: 'IMG/henrique.jpg'
+    desc:'Especialista em saúde gengival e cirurgias estéticas periodontais.'
+  },
+  {
+    id:6, nome:'Dra. Isabela Costa', crm:'CRO-SP 29.763', cargo:'Dentística Restauradora',
+    foto: 'IMG/mulher (3).jpg',   // ← FOTO: ex: 'IMG/isabela.jpg'
+    desc:'Referência em estética dental, lentes de contato e resinas de alta performance.'
+  },
+  {
+    id:7, nome:'Dr. Mateus Rodrigues', crm:'CRO-SP 57.120', cargo:'Cirurgião Bucomaxilofacial',
+    foto: 'IMG/homem (4).jpg',   // ← FOTO: ex: 'IMG/mateus.jpg'
+    desc:'Especialista em extrações complexas, enxertos ósseos e cirurgias ortognáticas.'
+  },
+  {
+    id:8, nome:'Dra. Fernanda Alves', crm:'CRO-SP 44.389', cargo:'Clínico Geral & Estética',
+    foto: 'IMG/mulher (4).jpg',   // ← FOTO: ex: 'IMG/fernanda.jpg'
+    desc:'Atendimento geral com foco em prevenção e clareamento dental avançado.'
+  },
+];
+
+// ============================================================
+// SERVIÇOS
+// Para adicionar imagem a um serviço, preencha o campo:
+//   img: 'IMG/nome-do-arquivo.jpg'
+// Deixe img: '' para mostrar o ícone SVG padrão.
+// Formato recomendado: quadrado (1:1), mín. 160×160px.
+// ============================================================
+const SERVICOS = [
+  {
+    id:'limpeza', icon:'clean', profs:[1,5,8],
+    img: 'IMG/limpeza.jpg',   // ← IMG: ex: 'IMG/limpeza.jpg'
+    nome:{ pt:'Limpeza Dental', en:'Dental Cleaning', es:'Limpieza Dental', fr:'Détartrage', it:'Pulizia Dentale' },
+    desc:{ pt:'Remoção de tártaro, placa bacteriana e manchas superficiais.', en:'Removal of tartar, plaque and surface stains.', es:'Eliminación de sarro, placa y manchas.', fr:'Élimination du tartre et de la plaque.', it:'Rimozione di tartaro e macchie.' }
+  },
+  {
+    id:'odontoped', icon:'child', profs:[4,8],
+    img: 'IMG/odonpediatria.jpg',   // ← IMG: ex: 'IMG/odontoped.jpg'
+    nome:{ pt:'Odontopediatria', en:'Pediatric Dentistry', es:'Odontopediatría', fr:'Dentisterie Pédiatrique', it:'Odontoiatria Pediatrica' },
+    desc:{ pt:'Cuidado especializado para crianças em ambiente acolhedor.', en:'Specialized care for children in a welcoming environment.', es:'Cuidado especializado para niños.', fr:'Soins spécialisés pour enfants.', it:'Cure specializzate per bambini.' }
+  },
+  {
+    id:'clareamento', icon:'bright', profs:[6,8],
+    img: 'IMG/clareamento.jpg',   // ← IMG: ex: 'IMG/clareamento.jpg'
+    nome:{ pt:'Clareamento Dental', en:'Teeth Whitening', es:'Blanqueamiento Dental', fr:'Blanchiment Dentaire', it:'Sbiancamento Dentale' },
+    desc:{ pt:'Clareamento a laser — sorriso até 8 tons mais branco com segurança.', en:'Laser whitening for a smile up to 8 shades whiter.', es:'Blanqueamiento láser hasta 8 tonos más blanca.', fr:"Blanchiment laser jusqu'à 8 tons plus blanc.", it:'Sbiancamento laser fino a 8 tonalità più bianco.' }
+  },
+  {
+    id:'lente', icon:'lens', profs:[6],
+    img: 'IMG/lente.jpg',   // ← IMG: ex: 'IMG/lente.jpg'
+    nome:{ pt:'Lente de Contato Dental', en:'Dental Veneers', es:'Carillas Dentales', fr:'Facettes Dentaires', it:'Faccette Dentali' },
+    desc:{ pt:'Facetas ultrafinas que transformam cor e harmonia do sorriso.', en:'Ultra-thin veneers that transform smile harmony.', es:'Carillas ultrafinas de porcelana.', fr:'Facettes ultra-fines en porcelaine.', it:'Faccette ultrasottili in porcellana.' }
+  },
+  {
+    id:'aparelho', icon:'brace', profs:[2],
+    img: 'IMG/aparelho.jpg',   // ← IMG: ex: 'IMG/aparelho.jpg'
+    nome:{ pt:'Aparelhos Ortodônticos', en:'Orthodontic Braces', es:'Aparatos Ortodónticos', fr:'Appareils Orthodontiques', it:'Apparecchi Ortodontici' },
+    desc:{ pt:'Tratamento ortodôntico completo com aparelhos metálicos e estéticos.', en:'Complete orthodontic treatment with metal and aesthetic braces.', es:'Tratamiento ortodóntico completo.', fr:'Traitement orthodontique complet.', it:'Trattamento ortodontico completo.' }
+  },
+  {
+    id:'canal', icon:'root', profs:[3],
+    img: 'IMG/canal.jpg',   // ← IMG: ex: 'IMG/canal.jpg'
+    nome:{ pt:'Tratamento de Canal', en:'Root Canal Treatment', es:'Tratamiento de Conducto', fr:'Traitement Endodontique', it:'Devitalizzazione' },
+    desc:{ pt:'Endodontia moderna com instrumentação rotatória, preservando seu dente natural.', en:'Modern endodontics preserving your natural tooth.', es:'Endodoncia moderna preservando el diente natural.', fr:'Endodontie moderne préservant votre dent.', it:'Endodonzia moderna per preservare il dente.' }
+  },
+  {
+    id:'restauracao', icon:'restore', profs:[6,8],
+    img: 'IMG/resina.jpg',   // ← IMG: ex: 'IMG/restauracao.jpg'
+    nome:{ pt:'Restauração Estética', en:'Aesthetic Restoration', es:'Restauración Estética', fr:'Restauration Esthétique', it:'Restauro Estetico' },
+    desc:{ pt:'Restaurações em resina que mimetizam cor e textura do dente natural.', en:'Composite restorations that mimic natural tooth color and texture.', es:'Restauraciones que imitan el diente natural.', fr:'Restaurations qui imitent la dent naturelle.', it:'Restauri che imitano il dente naturale.' }
+  },
+];
+
+const DIAS = [
+  { label:'Seg', short:'SEG', slots:['08:00','08:30','09:00','09:30','10:00','11:00','13:00','14:00','15:00','16:00','17:00'] },
+  { label:'Ter', short:'TER', slots:['08:00','08:30','09:30','10:00','11:00','13:30','14:00','15:00','16:30','17:00'] },
+  { label:'Qua', short:'QUA', slots:['08:00','09:00','09:30','10:30','11:00','13:00','14:30','15:00','16:00','17:30'] },
+  { label:'Qui', short:'QUI', slots:['08:30','09:00','10:00','10:30','13:00','13:30','15:00','16:00','17:00'] },
+  { label:'Sex', short:'SEX', slots:['08:00','09:00','09:30','10:00','11:00','13:00','14:00','15:30','16:00'] },
+];
+const TOMADOS_MAP = { 0:['09:00','14:00'], 1:['08:00','13:30'], 2:['10:30','15:00'], 3:['10:00'], 4:['09:30','16:00'] };
+
+const FAQ_DATA = [
+  { q:'Com que frequência devo ir ao dentista?', a:'Recomendamos uma consulta preventiva a cada 6 meses. Isso evita problemas graves e mantém sua saúde bucal em dia.' },
+  { q:'O clareamento dental estraga ou enfraquece os dentes?', a:'Não. Quando realizado com supervisão profissional, o gel clareador é totalmente seguro e não danifica o esmalte.' },
+  { q:'A cirurgia de implante dentário dói?', a:'Não. O procedimento é feito sob anestesia local. O pós-operatório é tranquilo com o uso dos medicamentos receitados.' },
+  { q:'Por que minha gengiva sangra quando passo fio dental?', a:'O sangramento indica inflamação (gengivite), geralmente causada por acúmulo de placa. Você precisa de uma limpeza profissional.' },
+  { q:'Quais são as formas de pagamento e vocês aceitam convênio?', a:'Aceitamos os principais convênios da região e parcelamos tratamentos particulares no cartão de crédito. Consulte nossa recepção para detalhes.' },
+];
+
+/* ===== I18N ===== */
+const T = {
+  pt:{
+    nav_sobre:'Sobre Nós', nav_prof:'Profissionais', nav_serv:'Serviços', nav_faq:'Perguntas Frequentes', nav_loc:'Localização',
+    horario_txt:'Seg–Sex 08h–12h · 13h–18h\u00a0|\u00a0Sáb 08h–11h',
+    portfolio_badge:'Site fictício para uso de portfólio profissional',
+    hero_eyebrow:'Odontologia de Excelência',
+    hero_title_1:'Transformando vidas através de', hero_title_2:'sorrisos saudáveis e radiantes',
+    hero_sub:'Aliamos tecnologia de ponta, profissionais especializados e atendimento humanizado para cuidar do que você tem de mais precioso. O seu bem-estar.',
+    btn_wa_hero:'Fale Conosco pelo WhatsApp',
+    hero_img_caption:'Imagem meramente ilustrativa',
+    label_sobre:'Sobre Nós', sobre_title:'Bem-vindo à', sobre_sub:'onde sua saúde bucal é tratada com arte, ciência e muito carinho.',
+    sobre_p1:'Fundada com o propósito de transformar a experiência odontológica, nossa clínica nasceu da união de profissionais apaixonados por odontologia e focados em proporcionar conforto absoluto aos clientes.',
+    sobre_p2:'Acreditamos que um sorriso saudável é a porta de entrada para a autoconfiança e qualidade de vida.',
+    sobre_p3:'Nossa missão é proporcionar atendimento humanizado e de excelência, utilizando tecnologia de ponta para diagnosticar e tratar, desenvolvendo a alegria de sorrir com segurança e conforto.',
+    stat1:'Pacientes atendidos', stat2:'Satisfação dos pacientes', stat3:'Especialistas dedicados', stat4:'Anos de experiência',
+    label_prof:'Nossa Equipe', prof_title:'Profissionais',
+    btn_consultar:'Ver agenda',
+    label_serv:'O que oferecemos', serv_title:'Nossos Serviços',
+    btn_horarios:'Consultar Horários',
+    label_faq:'Dúvidas', faq_title:'Perguntas Frequentes',
+    label_loc:'Onde estamos', loc_title:'Nossa Localização',
+    loc_addr_label:'Endereço', loc_addr:'Praça Franklin Roosevelt, s/n — Consolação, São Paulo – SP',
+    loc_hours_label:'Horário de Funcionamento', loc_hours:'Seg–Sex: 08h–12h · 13h–18h\u00a0|\u00a0Sáb: 08h–11h',
+    loc_phone_label:'Telefone / WhatsApp',
+    map_disclaimer:'Endereço estritamente ilustrativo para testes de API e demonstração de interface.',
+    footer_slogan:'Foi um prazer conhecer você.',
+    footer_dev_label:'Site desenvolvido por Hillary',
+    footer_dev_contact:'(69) 99384-0508 — Entre em contato',
+    footer_copy:'© 2026 Vitta Odonto. Todos os direitos reservados. Site fictício para portfólio profissional.',
+    sched_select_hint:'Selecione dia, profissional e horário',
+    btn_agendar_wa:'Agendar via WhatsApp',
+  },
+  en:{
+    nav_sobre:'About Us', nav_prof:'Professionals', nav_serv:'Services', nav_faq:'FAQ', nav_loc:'Location',
+    horario_txt:'Mon–Fri 08am–12pm · 1pm–6pm\u00a0|\u00a0Sat 08am–11am',
+    portfolio_badge:'Fictional site for professional portfolio use',
+    hero_eyebrow:'Excellence in Dentistry',
+    hero_title_1:'Transforming lives through', hero_title_2:'healthy and radiant smiles',
+    hero_sub:'We combine cutting-edge technology, specialized professionals and humanized care to look after what is most precious to you. Your well-being.',
+    btn_wa_hero:'Contact Us on WhatsApp',
+    hero_img_caption:'Illustrative image only',
+    label_sobre:'About Us', sobre_title:'Welcome to', sobre_sub:'where your oral health is treated with art, science and great care.',
+    sobre_p1:'Founded with the purpose of transforming the dental experience, our clinic was born from the union of professionals passionate about dentistry.',
+    sobre_p2:'We believe a healthy smile is the gateway to self-confidence and quality of life.',
+    sobre_p3:'Our mission is to provide humanized and excellent dental care, using cutting-edge technology to diagnose and treat.',
+    stat1:'Patients treated', stat2:'Patient satisfaction', stat3:'Dedicated specialists', stat4:'Years of experience',
+    label_prof:'Our Team', prof_title:'Professionals',
+    btn_consultar:'View schedule',
+    label_serv:'What we offer', serv_title:'Our Services',
+    btn_horarios:'Check Schedule',
+    label_faq:'Questions', faq_title:'Frequently Asked Questions',
+    label_loc:'Where we are', loc_title:'Our Location',
+    loc_addr_label:'Address', loc_addr:'Praça Franklin Roosevelt, s/n — Consolação, São Paulo – SP',
+    loc_hours_label:'Opening Hours', loc_hours:'Mon–Fri: 08am–12pm · 1pm–6pm\u00a0|\u00a0Sat: 08am–11am',
+    loc_phone_label:'Phone / WhatsApp',
+    map_disclaimer:'Address strictly illustrative for API testing and interface demonstration.',
+    footer_slogan:'It was a pleasure to meet you.',
+    footer_dev_label:'Website developed by Hillary',
+    footer_dev_contact:'(69) 99384-0508 — Get in touch',
+    footer_copy:'© 2026 Vitta Odonto. All rights reserved. Fictional site for professional portfolio.',
+    sched_select_hint:'Select a day, professional and time',
+    btn_agendar_wa:'Schedule via WhatsApp',
+  },
+  es:{
+    nav_sobre:'Sobre Nosotros', nav_prof:'Profesionales', nav_serv:'Servicios', nav_faq:'Preguntas Frecuentes', nav_loc:'Ubicación',
+    horario_txt:'Lun–Vie 08h–12h · 13h–18h\u00a0|\u00a0Sáb 08h–11h',
+    portfolio_badge:'Sitio ficticio para portafolio profesional',
+    hero_eyebrow:'Odontología de Excelencia',
+    hero_title_1:'Transformando vidas a través de', hero_title_2:'sonrisas saludables y radiantes',
+    hero_sub:'Combinamos tecnología de punta, profesionales especializados y atención humanizada.',
+    btn_wa_hero:'Contáctanos por WhatsApp',
+    hero_img_caption:'Imagen meramente ilustrativa',
+    label_sobre:'Sobre Nosotros', sobre_title:'Bienvenido a', sobre_sub:'donde tu salud bucal es tratada con arte, ciencia y mucho cariño.',
+    sobre_p1:'Fundada con el propósito de transformar la experiencia dental.',
+    sobre_p2:'Creemos que una sonrisa saludable es la puerta de entrada a la autoconfianza.',
+    sobre_p3:'Nuestra misión es brindar atención humanizada y de excelencia.',
+    stat1:'Pacientes atendidos', stat2:'Satisfacción de pacientes', stat3:'Especialistas dedicados', stat4:'Años de experiencia',
+    label_prof:'Nuestro Equipo', prof_title:'Profesionales',
+    btn_consultar:'Ver agenda',
+    label_serv:'Lo que ofrecemos', serv_title:'Nuestros Servicios',
+    btn_horarios:'Ver Horarios',
+    label_faq:'Dudas', faq_title:'Preguntas Frecuentes',
+    label_loc:'Dónde estamos', loc_title:'Nuestra Ubicación',
+    loc_addr_label:'Dirección', loc_addr:'Praça Franklin Roosevelt, s/n — Consolação, São Paulo – SP',
+    loc_hours_label:'Horario de Atención', loc_hours:'Lun–Vie: 08h–12h · 13h–18h\u00a0|\u00a0Sáb: 08h–11h',
+    loc_phone_label:'Teléfono / WhatsApp',
+    map_disclaimer:'Dirección estrictamente ilustrativa.',
+    footer_slogan:'Fue un placer conocerte.',
+    footer_dev_label:'Sitio desarrollado por Hillary',
+    footer_dev_contact:'(69) 99384-0508 — Contáctanos',
+    footer_copy:'© 2026 Vitta Odonto. Todos los derechos reservados.',
+    sched_select_hint:'Selecciona día, profesional y horario',
+    btn_agendar_wa:'Agendar por WhatsApp',
+  },
+  fr:{
+    nav_sobre:'À Propos', nav_prof:'Professionnels', nav_serv:'Services', nav_faq:'FAQ', nav_loc:'Localisation',
+    horario_txt:'Lun–Ven 08h–12h · 13h–18h\u00a0|\u00a0Sam 08h–11h',
+    portfolio_badge:'Site fictif pour portfolio professionnel',
+    hero_eyebrow:'Excellence en Dentisterie',
+    hero_title_1:'Transformer des vies grâce à des', hero_title_2:'sourires sains et éclatants',
+    hero_sub:'Nous combinons technologie de pointe et soins humanisés.',
+    btn_wa_hero:'Contactez-nous sur WhatsApp',
+    hero_img_caption:'Image purement illustrative',
+    label_sobre:'À Propos', sobre_title:'Bienvenue à', sobre_sub:"où votre santé bucco-dentaire est traitée avec art et soin.",
+    sobre_p1:"Fondée pour transformer l'expérience dentaire.",
+    sobre_p2:'Nous croyons qu\'un sourire sain est la porte vers la confiance.',
+    sobre_p3:'Notre mission est de fournir des soins humanisés et d\'excellence.',
+    stat1:'Patients traités', stat2:'Satisfaction', stat3:'Spécialistes', stat4:"Ans d'expérience",
+    label_prof:'Notre Équipe', prof_title:'Professionnels',
+    btn_consultar:"Voir l'agenda",
+    label_serv:'Ce que nous offrons', serv_title:'Nos Services',
+    btn_horarios:'Consulter les Horaires',
+    label_faq:'Questions', faq_title:'Questions Fréquentes',
+    label_loc:'Où nous sommes', loc_title:'Notre Localisation',
+    loc_addr_label:'Adresse', loc_addr:'Praça Franklin Roosevelt, s/n — São Paulo – SP',
+    loc_hours_label:"Heures d'ouverture", loc_hours:'Lun–Ven: 08h–12h · 13h–18h\u00a0|\u00a0Sam: 08h–11h',
+    loc_phone_label:'Téléphone / WhatsApp',
+    map_disclaimer:'Adresse strictement illustrative.',
+    footer_slogan:'C\'était un plaisir de vous rencontrer.',
+    footer_dev_label:'Site développé par Hillary',
+    footer_dev_contact:'(69) 99384-0508 — Contactez-nous',
+    footer_copy:'© 2026 Vitta Odonto. Tous droits réservés.',
+    sched_select_hint:'Sélectionnez un jour, professionnel et horaire',
+    btn_agendar_wa:'Réserver via WhatsApp',
+  },
+  it:{
+    nav_sobre:'Chi Siamo', nav_prof:'Professionisti', nav_serv:'Servizi', nav_faq:'Domande Frequenti', nav_loc:'Posizione',
+    horario_txt:'Lun–Ven 08–12 · 13–18\u00a0|\u00a0Sab 08–11',
+    portfolio_badge:'Sito fittizio per portfolio professionale',
+    hero_eyebrow:'Odontoiatria di Eccellenza',
+    hero_title_1:'Trasformando vite attraverso', hero_title_2:'sorrisi sani e radiosi',
+    hero_sub:"Combiniamo tecnologia all'avanguardia e cure umanizzate.",
+    btn_wa_hero:'Contattaci su WhatsApp',
+    hero_img_caption:'Immagine puramente illustrativa',
+    label_sobre:'Chi Siamo', sobre_title:'Benvenuto a', sobre_sub:"dove la tua salute orale è trattata con arte e cura.",
+    sobre_p1:"Fondata per trasformare l'esperienza odontoiatrica.",
+    sobre_p2:'Crediamo che un sorriso sano sia la porta alla fiducia.',
+    sobre_p3:'La nostra missione è fornire cure umanizzate e di eccellenza.',
+    stat1:'Pazienti trattati', stat2:'Soddisfazione', stat3:'Specialisti', stat4:'Anni di esperienza',
+    label_prof:'Il Nostro Team', prof_title:'Professionisti',
+    btn_consultar:'Vedi agenda',
+    label_serv:'Cosa offriamo', serv_title:'I Nostri Servizi',
+    btn_horarios:'Consulta Orari',
+    label_faq:'Domande', faq_title:'Domande Frequenti',
+    label_loc:'Dove siamo', loc_title:'La Nostra Sede',
+    loc_addr_label:'Indirizzo', loc_addr:'Praça Franklin Roosevelt, s/n — São Paulo – SP',
+    loc_hours_label:'Orari', loc_hours:'Lun–Ven: 08–12 · 13–18\u00a0|\u00a0Sab: 08–11',
+    loc_phone_label:'Telefono / WhatsApp',
+    map_disclaimer:'Indirizzo strettamente illustrativo.',
+    footer_slogan:'È stato un piacere conoscerti.',
+    footer_dev_label:'Sito sviluppato da Hillary',
+    footer_dev_contact:'(69) 99384-0508 — Contattaci',
+    footer_copy:'© 2026 Vitta Odonto. Tutti i diritti riservati.',
+    sched_select_hint:'Seleziona giorno, professionista e orario',
+    btn_agendar_wa:'Prenota via WhatsApp',
+  },
+};
+
+let lang = 'pt';
+function t(k) { return (T[lang]||T.pt)[k] || k; }
+function applyLang() {
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (T[lang] && T[lang][k] !== undefined) el.textContent = T[lang][k];
+  });
+  renderProf();
+  renderServicos();
+  renderFaq();
+}
+
+/* ===== LANG SELECTOR ===== */
+const langBtn      = document.getElementById('lang-btn');
+const langDropdown = document.getElementById('lang-dropdown');
+const langFlag     = document.getElementById('lang-flag');
+const langLabel    = document.getElementById('lang-label');
+
+langBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  const open = langDropdown.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', () => {
+  langDropdown.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', false);
+});
+langDropdown.querySelectorAll('li').forEach(li => {
+  li.addEventListener('click', () => {
+    lang = li.dataset.lang;
+    langFlag.textContent  = li.dataset.flag;
+    langLabel.textContent = li.dataset.lang.toUpperCase();
+    langDropdown.classList.remove('open');
+    applyLang();
+  });
+});
+
+/* ===== HEADER SCROLL ===== */
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 20);
+}, { passive: true });
+
+document.getElementById('logo-home').addEventListener('click', e => {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ===== 3D COVERFLOW CAROUSEL ===== */
+let cfCurrent = 0;
+const cfCards = Array.from(document.querySelectorAll('.cf-card'));
+const cfDotsEl = document.getElementById('cf-dots');
+const cfTotal = cfCards.length;
+let cfIsAnimating = false;
+const cfAnimationDuration = 500;
+
+cfCards.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'cf-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => {
+    if (!cfIsAnimating) cfGo(i);
+  });
+  cfDotsEl.appendChild(d);
+});
+
+function cfUpdateView() {
+  cfCards.forEach((card, i) => {
+    let offset = i - cfCurrent;
+    if (offset > cfTotal / 2) offset -= cfTotal;
+    else if (offset < -cfTotal / 2) offset += cfTotal;
+    const abs = Math.abs(offset);
+    const sign = offset < 0 ? -1 : offset > 0 ? 1 : 0;
+    let tx, tz, ry, scale, opacity, zi;
+    if (abs === 0) { tx=0; tz=0; ry=0; scale=1; opacity=1; zi=10; }
+    else if (abs === 1) { tx=sign*130; tz=-60; ry=sign*-32; scale=0.78; opacity=1; zi=5; }
+    else if (abs === 2) { tx=sign*240; tz=-120; ry=sign*-52; scale=0.6; opacity=0.3; zi=2; }
+    else { tx=sign*340; tz=-150; ry=sign*-60; scale=0.5; opacity=0; zi=1; }
+    card.style.transition = cfIsAnimating ? 'transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease, z-index 0s' : 'none';
+    card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+    card.style.opacity = opacity;
+    card.style.zIndex = zi;
+    card.style.pointerEvents = abs === 0 ? 'auto' : 'none';
+  });
+  cfDotsEl.querySelectorAll('.cf-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === cfCurrent);
+  });
+}
+
+function cfGo(n) {
+  if (cfIsAnimating) return;
+  cfIsAnimating = true;
+  cfCurrent = ((n % cfTotal) + cfTotal) % cfTotal;
+  cfUpdateView();
+  setTimeout(() => { cfIsAnimating = false; }, cfAnimationDuration);
+}
+
+document.getElementById('cf-prev').addEventListener('click', () => { if (!cfIsAnimating) cfGo(cfCurrent - 1); });
+document.getElementById('cf-next').addEventListener('click', () => { if (!cfIsAnimating) cfGo(cfCurrent + 1); });
+cfCards.forEach((card, i) => {
+  card.addEventListener('click', () => { if (i !== cfCurrent && !cfIsAnimating) cfGo(i); });
+});
+
+let cfSx = 0;
+document.getElementById('cf-scene').addEventListener('touchstart', e => { cfSx = e.touches[0].clientX; }, { passive: true });
+document.getElementById('cf-scene').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - cfSx;
+  if (Math.abs(dx) > 40 && !cfIsAnimating) cfGo(cfCurrent + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+setInterval(() => { if (!cfIsAnimating) cfGo(cfCurrent + 1); }, 4000);
+cfUpdateView();
+
+/* ===== ÍCONES DOS SERVIÇOS ===== */
+const ICONS = {
+  clean: '<path d="M9 3L5 7v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7l-4-4H9zm0 2h5l3 3v10H7V8l2-3zm1 5v2h4v-2h-4zm0 4v2h4v-2h-4z"/>',
+  child: '<path d="M13 2.5C13 3.9 11.9 5 10.5 5S8 3.9 8 2.5 9.1 0 10.5 0 13 1.1 13 2.5zM5 20h3v-7.5L6.5 11 5 20zm8 0h2L13.5 11 12 12.5V20zM10 7c-2.8 0-5 2.2-5 5h10c0-2.8-2.2-5-5-5z"/>',
+  bright: '<path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7zm0-5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0V3a1 1 0 0 0-1-1zm0 16a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1zm8-8a1 1 0 0 0-1-1h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1zM5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1zm11.95-6.36a1 1 0 0 0-1.41 0l-.71.71a1 1 0 0 0 1.41 1.41l.71-.71a1 1 0 0 0 0-1.41zm-11.9 0a1 1 0 0 0 0 1.41l.71.71a1 1 0 1 0 1.41-1.41l-.71-.71a1 1 0 0 0-1.41 0zm11.9 11.9a1 1 0 0 0-1.41-1.41l-.71.71a1 1 0 0 0 1.41 1.41l.71-.71zm-11.9 0 .71.71a1 1 0 1 0 1.41-1.41l-.71-.71a1 1 0 0 0-1.41 1.41z"/>',
+  lens:  '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>',
+  brace: '<path d="M12 2C8 2 5 5 5 9c0 2.4 1.1 4.5 2.8 5.9L9 22h6l1.2-7.1C17.9 13.5 19 11.4 19 9c0-4-3-7-7-7zm0 2c2.8 0 5 2.2 5 5 0 1.9-.9 3.6-2.3 4.7L13.5 20h-3L9.3 13.7C7.9 12.6 7 10.9 7 9c0-2.8 2.2-5 5-5z"/>',
+  root:  '<path d="M12 2C9.8 2 8 3.8 8 6c0 1.5.8 2.8 2 3.5V20a2 2 0 0 0 4 0V9.5c1.2-.7 2-2 2-3.5 0-2.2-1.8-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>',
+  restore:'<path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.4-1.4L12 14.2l7.6-7.6L21 8l-9 9z"/>',
+};
+
+/* ===== PROFISSIONAIS ===== */
+function renderProf() {
+  const grid = document.getElementById('prof-grid');
+  grid.innerHTML = PROFISSIONAIS.map(p => `
+    <div class="prof-card reveal">
+      <div class="prof-photo">
+
+        ${p.foto
+          ? /* ✅ TEM FOTO → exibe a imagem */
+            `<img src="${p.foto}" alt="${p.nome}">`
+          : /* ⬜ SEM FOTO → exibe avatar placeholder */
+            `<div class="prof-photo-placeholder">
+               <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+             </div>`
+        }
+
+        <div class="prof-overlay">
+          <p>${p.desc}</p>
+          <button class="btn-consultar" onclick="openModalFromProf(${p.id})">${t('btn_consultar')}</button>
+        </div>
+      </div>
+      <div class="prof-info">
+        <p class="prof-name">${p.nome}</p>
+        <p class="prof-role">${p.cargo}</p>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+/* ===== SERVIÇOS ===== */
+function renderServicos() {
+  const list = document.getElementById('servico-list');
+  list.innerHTML = SERVICOS.map(s => `
+    <div class="servico-item reveal">
+      <div class="servico-img-wrap">
+
+        ${s.img
+          ? /* ✅ TEM IMAGEM → exibe a foto */
+            `<img src="${s.img}" alt="${s.nome[lang]||s.nome.pt}">`
+          : /* ⬜ SEM IMAGEM → exibe ícone SVG padrão */
+            `<svg viewBox="0 0 24 24">${ICONS[s.icon]||ICONS.restore}</svg>`
+        }
+
+      </div>
+      <div>
+        <p class="servico-name">${s.nome[lang]||s.nome.pt}</p>
+        <p class="servico-desc">${s.desc[lang]||s.desc.pt}</p>
+      </div>
+      <button class="btn-horarios" onclick="openModal('${s.id}')">${t('btn_horarios')}</button>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+/* ===== FAQ ===== */
+function renderFaq() {
+  const list = document.getElementById('faq-list');
+  list.innerHTML = FAQ_DATA.map((f, i) => `
+    <div class="faq-item reveal" id="faq-item-${i}">
+      <button class="faq-q" onclick="toggleFaq(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </span>
+      </button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+
+function toggleFaq(i) {
+  const item = document.getElementById('faq-item-' + i);
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+/* ===== MODAL HORÁRIOS ===== */
+let selectedTime = null, selectedProf = null, selectedDay = null, currentService = null;
+
+function openModal(serviceId, prefilledProfId) {
+  const s = SERVICOS.find(x => x.id === serviceId);
+  if (!s) return;
+  currentService = s;
+  selectedTime = null;
+  selectedProf = null;
+  selectedDay = null;
+
+  document.getElementById('modal-header-title').textContent = s.nome[lang]||s.nome.pt;
+
+  const profs = s.profs.map(id => PROFISSIONAIS.find(p => p.id === id));
+  const profsByFirstService = prefilledProfId ? profs.filter(p => p.id === prefilledProfId) : profs;
+  const displayProfs = profsByFirstService.length ? profsByFirstService : profs;
+
+  let html = `<p class="modal-service-name">${s.nome[lang]||s.nome.pt}</p>
+    <p class="modal-service-desc">${s.desc[lang]||s.desc.pt}</p>
+    <div class="sched-days-grid">`;
+
+  DIAS.forEach((dia, di) => {
+    html += `<div class="sched-day-col">
+      <div class="sched-day-header">${dia.short}</div>
+      <div class="sched-day-body">`;
+
+    displayProfs.forEach(p => {
+      const taken = TOMADOS_MAP[di] || [];
+      // Mini-avatar: usa foto se tiver, senão ícone SVG
+      const miniAvatar = p.foto
+        ? `<img src="${p.foto}" alt="${p.nome}">`
+        : `<svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
+      html += `<div class="sched-prof-block">
+        <div class="sched-prof-label">
+          <div class="sched-mini-avatar">${miniAvatar}</div>
+          <div>
+            <div class="sched-prof-name-sm">${p.nome.split(' ').slice(0,2).join(' ')}</div>
+            <div class="sched-prof-role-sm">${p.cargo}</div>
+          </div>
+        </div>
+        <div class="sched-slots">
+          ${dia.slots.map(h => {
+            const isTaken = taken.includes(h) && (p.id % 2 === 0);
+            return `<button class="time-slot${isTaken?' taken':''}"
+              data-prof="${p.id}" data-profname="${p.nome}" data-time="${h}" data-day="${dia.label}"
+              ${isTaken?'disabled':''}>${h}</button>`;
+          }).join('')}
+        </div>
+      </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('modal-body').innerHTML = html;
+
+  document.querySelectorAll('.time-slot:not(.taken)').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedTime = btn.dataset.time;
+      selectedProf = { id: btn.dataset.prof, nome: btn.dataset.profname };
+      selectedDay  = btn.dataset.day;
+      updateAgendarBtn();
+    });
+  });
+
+  updateAgendarBtn();
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('modal-box').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openModalFromProf(profId) {
+  const serv = SERVICOS.find(s => s.profs.includes(profId));
+  if (serv) openModal(serv.id, profId);
+}
+
+function updateAgendarBtn() {
+  const btn  = document.getElementById('btn-agendar-wa');
+  const info = document.getElementById('selection-info');
+  if (selectedTime && selectedProf && currentService && selectedDay) {
+    btn.classList.add('ready');
+    info.innerHTML = `<strong>${selectedDay}</strong> · <strong>${selectedProf.nome.split(' ').slice(0,2).join(' ')}</strong> · ${selectedTime}`;
+    btn.onclick = () => {
+      const msg = `Olá! Gostaria de agendar *${currentService.nome.pt}* com *${selectedProf.nome}* na *${selectedDay}-feira* às *${selectedTime}*. Poderia confirmar?`;
+      if (window.innerWidth < 600) {
+        const toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed;bottom:90px;left:16px;right:16px;background:#1E4F7A;color:#fff;padding:14px 18px;border-radius:14px;font-size:.82rem;z-index:9999;line-height:1.6;box-shadow:0 8px 32px rgba(0,0,0,.25);';
+        toast.innerHTML = `<strong>⚠️ Site fictício</strong><br>Em um site real, você seria enviado ao WhatsApp com:<br><br><em>"${msg}"</em>`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 5000);
+      } else {
+        alert('⚠️ Site fictício — em um site real, você seria redirecionado ao WhatsApp com:\n\n"' + msg + '"');
+      }
+    };
+  } else {
+    btn.classList.remove('ready');
+    info.innerHTML = `<span>${t('sched_select_hint')}</span>`;
+    btn.onclick = null;
+  }
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.getElementById('modal-box').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').addEventListener('click', closeModal);
+document.getElementById('modal-overlay').addEventListener('click', closeModal);
+
+/* ===== BOTÃO WA HERO ===== */
+function openWaHero(e) {
+  e.preventDefault();
+  if (window.innerWidth < 600) {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:24px;left:16px;right:16px;background:#1E4F7A;color:#fff;padding:14px 18px;border-radius:14px;font-size:.82rem;z-index:9999;line-height:1.6;box-shadow:0 8px 32px rgba(0,0,0,.25);';
+    toast.innerHTML = '<strong>⚠️ Site fictício</strong><br>Em um site real, você seria enviado ao WhatsApp da Vitta Odonto.';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+  } else {
+    alert('⚠️ Site fictício para portfólio — em um site real, você seria redirecionado ao WhatsApp com a mensagem:\n\n"Olá, vim pelo site! Gostaria de agendar uma consulta."');
+  }
+}
+
+/* ===== INTERSECTION OBSERVER ===== */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+
+function observeReveal() {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObs.observe(el));
+}
+
+/* ===== SECTION NAV ACTIVE ===== */
+const sections = ['sobre','profissionais','servicos','faq','localizacao'];
+const snavLinks = document.querySelectorAll('.snav-link');
+
+window.addEventListener('scroll', () => {
+  let active = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < window.innerHeight * .5) active = id;
+  });
+  snavLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + active));
+}, { passive: true });
+
+/* ===== INIT ===== */
+renderProf();
+renderServicos();
+renderFaq();
+observeReveal();
+</script>
+</body>
+</html>
